@@ -1,58 +1,56 @@
 # nnU-Net
 
-nnU-Net is a semantic segmentation framework that automatically adapts its pipeline to a dataset. It analyzes the training data, creates a dataset fingerprint, configures suitable U-Net variants, and provides an end-to-end workflow from preprocessing to training, model selection, and inference.
+nnU-Net — это фреймворк семантической сегментации, который автоматически адаптирует свой конвейер к набору данных. Он анализирует обучающие данные, создаёт отпечаток датасета, конфигурирует подходящие варианты U-Net и предоставляет полный рабочий процесс от предобработки до обучения, выбора модели и инференса.
 
-It is primarily designed for supervised biomedical image segmentation, but it also works well as a strong baseline and development framework for researchers working on new segmentation methods.
+Он в первую очередь предназначен для контролируемой биомедицинской сегментации изображений, но также хорошо работает в качестве сильной базовой линии и фреймворка для разработки исследователями новых методов сегментации.
 
-If you are looking for nnU-Net v1, use the [v1 branch](https://github.com/MIC-DKFZ/nnUNet/tree/nnunetv1). If you are migrating from v1, start with the [TLDR migration guide](documentation/tldr_migration_guide_from_v1.md).
+Если вы ищете nnU-Net v1, используйте [ветку v1](https://github.com/MIC-DKFZ/nnUNet/tree/nnunetv1). Если вы мигрируете с v1, начните с [краткого руководства по миграции](documentation/tldr_migration_guide_from_v1.md).
 
-![nnU-Net overview](documentation/assets/nnU-Net_overview.png)
+![Обзор nnU-Net](documentation/assets/nnU-Net_overview.png)
 
-## Start Here
+## Начало работы
 
-- First-time setup: [Installation and setup](documentation/getting-started/installation-and-setup.md)
-- First run on your own data: [Getting Started](documentation/getting-started/README.md)
-- Task-oriented docs: [How-to Guides](documentation/how-to/README.md)
-- Formats, commands, and configuration details: [Reference](documentation/reference/README.md)
-- Concepts and rationale: [Explanation](documentation/explanation/README.md)
+- Первоначальная настройка: [Установка и настройка](documentation/getting-started/installation-and-setup.md)
+- Первый запуск на своих данных: [Начало работы](documentation/getting-started/README.md)
+- Задачи: [Практические руководства](documentation/how-to/README.md)
+- Форматы, команды и детали конфигурации: [Справочник](documentation/reference/README.md)
+- Концепции и обоснование: [Объяснение](documentation/explanation/README.md)
 
-## Quick Install
+## Быстрая установка
 
-Install PyTorch for your hardware first, then install nnU-Net:
+Сначала установите PyTorch для вашего оборудования, затем установите nnU-Net:
 
 ```bash
 pip install nnunetv2
 ```
 
-For the full setup, including `nnUNet_raw`, `nnUNet_preprocessed`, and `nnUNet_results`, see [Installation and setup](documentation/getting-started/installation-and-setup.md).
+Для полной настройки, включая `nnUNet_raw`, `nnUNet_preprocessed` и `nnUNet_results`, см. [Установку и настройку](documentation/getting-started/installation-and-setup.md).
 
-## Documentation
+## Документация
 
-Start with the [documentation home](documentation/README.md).
+Начните с [главной страницы документации](documentation/README.md).
 
-Useful entry points:
+Полезные точки входа:
 
-- New users: [Getting Started](documentation/getting-started/README.md)
-- Dataset preparation: [Prepare a dataset](documentation/how-to/prepare-a-dataset.md)
-- Training workflow: [Train models](documentation/how-to/train-models.md)
-- Inference workflow: [Run inference](documentation/how-to/run-inference.md)
-- Pretrained models: [Use the model hub](documentation/how-to/use-the-model-hub.md)
-- Many classes or very large images: [Memory-efficient (streaming) inference](documentation/how-to/run-inference-streaming.md)
-- Recommended residual encoder presets: [Residual Encoder Presets in nnU-Net](documentation/resenc_presets.md)
-- Finetuning from nnssl self-supervised checkpoints: [Finetune from nnssl checkpoints](documentation/finetuning_from_nnssl_checkpoints.md)
-- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Новые пользователи: [Начало работы](documentation/getting-started/README.md)
+- Подготовка датасета: [Подготовка датасета](documentation/how-to/prepare-a-dataset.md)
+- Рабочий процесс обучения: [Обучение моделей](documentation/how-to/train-models.md)
+- Рабочий процесс инференса: [Запуск инференса](documentation/how-to/run-inference.md)
+- Рекомендуемые пресеты резидуальных энкодеров: [Residual Encoder Presets в nnU-Net](documentation/resenc_presets.md)
+- Дообучение из чекпойнтов nnssl: [Дообучение из чекпойнтов nnssl](documentation/finetuning_from_nnssl_checkpoints.md)
+- Участие в разработке: [CONTRIBUTING.md](CONTRIBUTING.md)
 
-## Scope
+## Область применения
 
-nnU-Net is built for supervised semantic segmentation. It supports 2D and 3D data, arbitrary channel definitions, multiple image formats, and dataset-specific adaptation of preprocessing and network configuration.
+nnU-Net создан для контролируемой семантической сегментации. Он поддерживает 2D и 3D данные, произвольные определения каналов, множественные форматы изображений и адаптацию предобработки и конфигурации сети под конкретный датасет.
 
-It performs particularly well in training-from-scratch settings such as biomedical datasets, challenge datasets, and non-standard imaging problems where off-the-shelf natural-image pretrained models are often a poor fit.
+Он особенно хорошо работает в условиях обучения с нуля, таких как биомедицинские датасеты, датасеты челленджей и нестандартные задачи визуализации, где готовые предобученные модели на естественных изображениях часто не подходят.
 
-For a concise overview of the design, see [How nnU-Net works](documentation/explanation/how-nnunet-works.md).
+Для краткого обзора дизайна см. [Как работает nnU-Net](documentation/explanation/how-nnunet-works.md).
 
-## Citation
+## Цитирование
 
-Please cite the following paper when using nnU-Net:
+При использовании nnU-Net просьба ссылаться на следующую статью:
 
 ```text
 Isensee, F., Jaeger, P. F., Kohl, S. A., Petersen, J., & Maier-Hein, K. H. (2021).
@@ -60,30 +58,21 @@ nnU-Net: a self-configuring method for deep learning-based biomedical image segm
 Nature Methods, 18(2), 203-211.
 ```
 
-Additional recent work on residual encoder presets and benchmarking:
+Дополнительные недавние работы по резидуальным энкодерам пресетам и бенчмаркингу:
 
 - [nnU-Net Revisited: A Call for Rigorous Validation in 3D Medical Image Segmentation](https://arxiv.org/pdf/2404.09556.pdf)
 
-If you use [streaming inference](documentation/how-to/run-inference-streaming.md) (`nnUNetv2_predict_streaming`,
-`nnUNetPredictorStreaming` or the streaming validation of the `_SV` trainers), please also cite:
+## Примечания к проекту
 
-```text
-Isensee, F., Wasserthal, J., Shiyam Sundar, L. K., Rokuss, M., Langenberg, M., Ulrich Harsy, C., Happold, S. M., &
-Maier-Hein, K. H. (2026). Segment Everything, Materialize Nothing: Exact Streaming Inference for Many-Class 3D
-Segmentation. arXiv:2611.27630.
-```
+- nnU-Net v2 — это полная переработка оригинального nnU-Net с улучшенной структурой кода и расширяемостью.
+- Не каждый датасет создаёт каждую конфигурацию. Например, каскад генерируется только тогда, когда характеристики датасета это оправдывают.
+- Подробные исторические изменения суммированы в [Что нового в v2?](documentation/changelog.md).
 
-## Project Notes
-
-- nnU-Net v2 is a complete reimplementation of the original nnU-Net with improved code structure and extensibility.
-- Not every dataset creates every configuration. For example, the cascade is only generated when the dataset characteristics justify it.
-- The release history is in [CHANGELOG.md](CHANGELOG.md). Changes that affect custom trainers are described in [Changes for custom trainers](documentation/changes-for-custom-trainers.md), which also summarizes [what is different in v2](documentation/changes-for-custom-trainers.md#what-is-different-in-v2).
-
-# Acknowledgements
+# Благодарности
 <img src="documentation/assets/HI_Logo.png" height="100px" />
 
 <img src="documentation/assets/dkfz_logo.png" height="100px" />
 
-nnU-Net is developed and maintained by the Applied Computer Vision Lab (ACVL) of [Helmholtz Imaging](http://helmholtz-imaging.de)
-and the [Division of Medical Image Computing](https://www.dkfz.de/en/mic/index.php) at the
-[German Cancer Research Center (DKFZ)](https://www.dkfz.de/en/index.html).
+nnU-Net разрабатывается и поддерживается Лабораторией прикладного компьютерного зрения (ACVL) [Helmholtz Imaging](http://helmholtz-imaging.de)
+и [Отделом медицинских вычислительных технологий](https://www.dkfz.de/en/mic/index.php) в
+[Немецком онкологическом исследовательском центре (DKFZ)](https://www.dkfz.de/en/index.html).
